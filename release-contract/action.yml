@@ -7,9 +7,12 @@ inputs:
 runs:
   using: composite
   steps:
+    - id: runtime
+      shell: bash
+      run: echo "version=$(cat "$GITHUB_ACTION_PATH/../.node-version")" >> "$GITHUB_OUTPUT"
     - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
       with:
-        node-version: 24
+        node-version: ${{ steps.runtime.outputs.version }}
     - id: tools
       shell: bash
       run: node -e 'console.log("pnpm=" + (require("./.release.json").command[0] === "pnpm"))' >> "$GITHUB_OUTPUT"
