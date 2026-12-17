@@ -1,7 +1,7 @@
 # Build with stdin as the context: never send a user's checkout or credentials.
 FROM ghcr.io/astral-sh/uv:0.12.23@sha256:61d393e44e249f2e4b526b6c7ddcecce245946826e608e11c93ad4f5bba55b21 AS uv
 FROM rust:1.93-bookworm@sha256:7c4ae649a84014c467d79319bbf17ce2632ae8b8be123ac2fb2ea5be46823f31 AS rust
-FROM node:26.14.0-bookworm@sha256:a267362a914c45558402f13d3060af8fabefaee587799f2bb03f688108779f4d
+FROM node:26.15.1-bookworm@sha256:8bca02af86d9d9204c2e7c0fcb8da0a862a7f78bd3c7a2523d42d6c4c956ac85
 COPY --from=uv /uv /usr/local/bin/uv
 COPY --from=rust /usr/local/cargo /usr/local/cargo
 COPY --from=rust /usr/local/rustup /usr/local/rustup
